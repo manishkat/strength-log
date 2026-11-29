@@ -5,6 +5,11 @@ A complete strength-training app: tracker, time planner, weekly review, anatomy 
 Live app: https://manishkat.github.io/strength-log/
 
 ## Features
+- Home dashboard: today's session, week strip (tap a day to open it), weekly rings
+- Interactive full-body muscle map (front and back, labelled); tap a muscle to zoom in and learn its real name, job and exercises
+- Animated exercise demos for every exercise, with working muscles highlighted
+- Workout split into muscle-group tabs (e.g. Chest | Triceps) that jump to each part
+- Combined goals (strength, muscle, fat loss, athletic, endurance)
 - Time planner: tell it how many minutes you have and it rebuilds the session
 - Log every set as done, missed or skipped; rest is timed automatically
 - Weekly review: sessions, sets, missed/skipped, average rest, sets per muscle, habit checklist and what to improve next
