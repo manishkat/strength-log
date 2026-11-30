@@ -62,7 +62,9 @@ const groupsOf=list=>{const G=[];list.forEach((x,i)=>{const e=EX[x.c[0]],n=GRPN[
 const ring=(pct,sz,sw,col,inner,bg)=>{const r=(sz-sw)/2,c=2*Math.PI*r;return `<div class="ring" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${bg||'rgba(255,255,255,.1)'}" stroke-width="${sw}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-Math.max(0,Math.min(1,pct)))).toFixed(1)}"/></svg><b>${inner}</b></div>`};
 const hiOf=e=>{const h={};e.s.forEach(m=>h[m]='s');e.p.forEach(m=>h[m]='p');return h};
 const legend=`<div class="legend"><span><i style="background:#ff5a1f"></i>Main muscle</span><span><i style="background:#ffb347"></i>Helper</span></div>`;
-const mountAnims=()=>app.querySelectorAll('[data-anim]').forEach(el=>{if(!el.dataset.m){el.dataset.m=1;ANIM.mount(el,el.dataset.anim,{small:el.hasAttribute('data-small')})}});
+const realImg=(src,alt)=>`<img class="real" src="${src}" alt="${esc(alt||'')}" loading="lazy" decoding="async" onerror="window.__noReal&&window.__noReal(this)">`;
+window.__noReal=img=>{const el=img.parentElement;img.remove();if(!el)return;if(el.classList.contains('hero-art')){el.remove();return}if(el.classList.contains('has-real')){el.classList.remove('has-real');ANIM.mount(el,el.dataset.anim,{small:el.hasAttribute('data-small')})}};
+const mountAnims=()=>app.querySelectorAll('[data-anim]').forEach(el=>{if(!el.dataset.m){el.dataset.m=1;const M=MEDIA[el.dataset.anim];if(M&&M.img&&!el.classList.contains('hero-art')){el.classList.add('has-real');el.innerHTML=realImg(M.img,EX[el.dataset.anim]?EX[el.dataset.anim].n:'')}else ANIM.mount(el,el.dataset.anim,{small:el.hasAttribute('data-small')})}});
 const bindMuscleTaps=()=>app.querySelectorAll('.anat .mu,.anat .lab').forEach(g=>g.addEventListener('click',()=>{location.hash='m-'+g.dataset.m}));
 
 let tEnd=0,tInt=null;
@@ -72,6 +74,8 @@ const startTimer=sec=>{tEnd=Date.now()+sec*1000;$('#timer').classList.add('show'
 $('#tplus').onclick=()=>{tEnd=Math.max(tEnd,Date.now())+30000;if(!tInt){tInt=setInterval(tick,250);$('#timer').classList.add('show')}tick()};
 $('#tstop').onclick=()=>{clearInterval(tInt);tInt=null;$('#timer').classList.remove('show')};
 
+const SPK='<svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const VOICE={a:null,src:null,stop(){if(this.a){this.a.pause();this.a=null;this.src=null}}};
 const app=$('#app');
 const pace=(km,min)=>{const p=min/km;return Math.floor(p)+':'+String(Math.round((p%1)*60)).padStart(2,'0')};
 const dayDone=ds=>{const s=getSess(ds,dow(ds),false);return !!(s&&(Object.values(s.ex).some(L=>L.some(x=>x&&x.st&&x.st!=='skip'))||(s.run&&s.run.done)))};
@@ -97,7 +101,7 @@ const viewHome=()=>{const h=new Date().getHours(),greet=h<12?'Good morning':h<17
  const hi={};for(const m in ms){if(ms[m]>=10)hi[m]='p';else if(ms[m]>0)hi[m]='s'}
  const spot=['growth','inside','protein','restsci','sleepsci','volume'].map(id=>LEARN.find(a=>a.id===id)).filter(Boolean);
  app.innerHTML=`<div class="view"><div class="top"><div><div class="eyebrow">${esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}</div><h1>${greet}${nm?', '+esc(nm.split(' ')[0]):''}</h1></div><a class="avatar" href="#me" aria-label="Profile">${esc((nm||'Me')[0].toUpperCase())}</a></div>
- <div class="card hero ${ty==='gym'?'':ty}"><div class="hero-body">${heroInner}</div><div class="hero-art" data-anim="${ty==='gym'?p.ex[0][0]:ty==='rest'?'walk':'run'}"></div></div>
+ <div class="card hero ${ty==='gym'?'':ty}"><div class="hero-body">${heroInner}</div>${ty==='gym'?`<div class="hero-art real">${realImg(FORGE_IMG,'Forge, your 3D coach')}</div>`:`<div class="hero-art" data-anim="${ty==='rest'?'walk':'run'}"></div>`}</div>
  <div class="sec-h"><h2>This week</h2><a href="#week">Review ›</a></div>
  <div class="days">${days.map(({d,date})=>{const t=dtype(d),st=dayDone(date)?'done':date<today&&t!=='rest'?'miss':'';return `<a class="day ${d===TD?'today':''}" href="#day-${d}"><i class="di ${t==='gym'?'':t}">${ic(t==='gym'?'dumb':t==='run'?'run':'rest')}</i><b>${DN[d]}</b><span>${esc(short(d))}</span>${st?`<i class="st ${st}"></i>`:''}</a>`}).join('')}</div>
  <div class="stats"><div class="stat">${ring(planned?doneW/planned:0,58,7,'#ff5a1f',`${doneW}/${planned}`)}<span>workouts</span></div><div class="stat">${ring(Math.min(1,doneSets/100),58,7,'#ffb347',doneSets)}<span>sets done</span></div><div class="stat">${ring(hab/100,58,7,'#34d399',hab+'%')}<span>habits</span></div></div>
@@ -172,6 +176,7 @@ const viewEx=id=>{const e=EX[id];if(!e){location.hash='home';return}
  const hist=sessions().filter(s=>setsOf(s,id).length).reverse().slice(0,6);
  const repWhy=c[4]?'Heavy, low reps build maximum strength and train your nervous system to recruit more muscle.':c[2]===0?'Bodyweight sets to near failure build muscular endurance and relative strength.':c[3]>=12?'Higher reps with moderate weight build muscle size and endurance while being easy on the joints.':'Moderate reps are a strong mix of strength and muscle growth.';
  const pts=sessions().map(s=>{const L=setsOf(s,id).filter(x=>x.st==='done'&&x.w&&x.r);return L.length?{d:s.date,v:Math.round(Math.max(...L.map(x=>e1rm(+x.w,+x.r)))*10)/10}:null}).filter(Boolean);
+ const M=MEDIA[id];
  const T={how:`<div class="card"><h2>How to do it</h2><ol class="steps">${e.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
   <div class="card"><h2>Correct posture</h2><ul class="cue good">${e.cues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Common mistakes</h3><ul class="cue bad">${e.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Breathing</h3><p>${esc(e.breath)}</p></div>
   <a class="btn ghost full" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to '+e.n+' proper form')}">${ic('play')}Watch form videos on YouTube</a>`,
@@ -181,13 +186,15 @@ const viewEx=id=>{const e=EX[id];if(!e){location.hash='home';return}
   ${e.t==='kg'?`<div class="card"><h2>Strength trend</h2><div class="fig" id="exchart"><svg></svg></div><p class="note">Estimated one-rep max from your best set each session.</p></div>`:''}
   <div class="card"><h2>Your history</h2><div class="hist">${hist.map(s=>`<div><b>${esc(s.date)}</b><span>${esc(setsOf(s,id).map(x=>fmtSet(x,e.t)).join(', '))}</span></div>`).join('')||'<p class="note">Not logged yet.</p>'}</div></div>`};
  app.innerHTML=`<div class="view"><a class="back" href="${dayN!=null?'#day-'+dayN:'#home'}">${ic('back')}${dayN!=null?DL[dayN]:'Back'}</a>
- <div class="stage" id="stage"><div id="big"></div><span class="phase" id="phase"></span><div class="ctl"><button id="slow" aria-label="Slow motion">½×</button><button id="pp" aria-label="Pause">${ic('pause')}</button></div><div class="key"><span><i style="background:#ff5a1f"></i>Working</span><span><i style="background:#ffb347"></i>Helping</span></div></div>
+ <div class="stage${M?' real':''}" id="stage">${M?`<div class="realwrap">${M.clip?`<video class="realimg" src="${M.clip}" poster="${M.img}" autoplay muted loop playsinline></video>`:`<img class="realimg" src="${M.img}" alt="${esc(e.n)}, 3D demo with the target muscle glowing" onerror="var b=document.getElementById('mode');if(b&&!document.getElementById('big').childElementCount)b.click();if(b)b.hidden=true">`}<div class="glowfx"></div></div><span class="badge3d">FORGE · 3D</span>`:''}<div id="big"${M?' hidden':''}></div><span class="phase" id="phase"${M?' hidden':''}></span><div class="ctl">${M?`<button id="mode" aria-label="Switch between 3D and motion view">Motion</button>`:''}${M&&M.voice?`<button id="voice" aria-label="Play voice coach">${SPK}</button>`:''}<button id="slow" aria-label="Slow motion"${M?' hidden':''}>½×</button><button id="pp" aria-label="Pause"${M?' hidden':''}>${ic('pause')}</button></div><div class="key"><span><i style="background:#ff5a1f"></i>Working</span><span><i style="background:#ffb347"></i>Helping</span></div>${M&&M.voice?`<div class="vbar" id="vbar"><i></i></div>`:''}</div>
  <div class="eyebrow">${dayN!=null?DL[dayN]+' · ':''}${c[1]} sets × ${esc(target(c))}${c[4]?' · heavy lift':''}</div><h1 style="margin:4px 0 8px">${esc(e.n)}</h1>
  <div class="pills" style="margin-bottom:16px">${e.p.map(m=>`<a class="p" href="#m-${m}">${esc(MUS[m])}</a>`).join('')}${e.s.map(m=>`<a class="s" href="#m-${m}">${esc(MUS[m])}</a>`).join('')}</div>
  <div class="tabs2">${[['how','How to'],['muscles','Muscles'],['progress','Progress']].map(([k,t])=>`<button class="${exTab===k?'on':''}" data-t="${k}">${t}</button>`).join('')}</div><div id="tabc">${T[exTab]}</div></div>`;
- const it=ANIM.mount($('#big'),id,{label:$('#phase'),force:true});
- $('#pp').onclick=()=>{it.paused=!it.paused;$('#pp').innerHTML=ic(it.paused?'play':'pause')};
- $('#slow').onclick=()=>{it.speed=it.speed===1?.5:1;$('#slow').classList.toggle('on',it.speed<1)};
+ let it=null;const mountBig=()=>{if(!it){it=ANIM.mount($('#big'),id,{label:$('#phase'),force:true});$('#pp').onclick=()=>{it.paused=!it.paused;$('#pp').innerHTML=ic(it.paused?'play':'pause')};$('#slow').onclick=()=>{it.speed=it.speed===1?.5:1;$('#slow').classList.toggle('on',it.speed<1)}}};
+ if(!M)mountBig();
+ else{let motion=false;$('#mode').onclick=()=>{motion=!motion;if(motion)mountBig();$('#stage').classList.toggle('real',!motion);$('#stage .realwrap').hidden=motion;$('#stage .badge3d').hidden=motion;['#big','#phase','#slow','#pp'].forEach(q=>$(q).hidden=!motion);$('#mode').textContent=motion?'3D':'Motion'};
+  if(M.voice){const vb=$('#voice'),bar=$('#vbar i');vb.onclick=()=>{if(!VOICE.a||VOICE.src!==M.voice){VOICE.stop();VOICE.src=M.voice;VOICE.a=new Audio(M.voice);VOICE.a.ontimeupdate=()=>{const a=VOICE.a;if(a&&a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'};VOICE.a.onended=()=>{vb.classList.remove('on');bar.style.width='0'}}
+   if(VOICE.a.paused){VOICE.a.play().catch(()=>{});vb.classList.add('on')}else{VOICE.a.pause();vb.classList.remove('on')}}}}
  const bindTab=()=>{bindMuscleTaps();const ch=$('#exchart');if(ch)line(ch,pts)};
  app.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{exTab=b.dataset.t;app.querySelectorAll('.tabs2 button').forEach(x=>x.classList.toggle('on',x===b));$('#tabc').innerHTML=T[exTab];bindTab()});
  bindTab()};
@@ -365,7 +372,7 @@ const render=()=>{let h=location.hash.slice(1)||'home';if(h==='today'||h==='work
  if(h.startsWith('m-')&&MUS[h.slice(2)])return viewMuscle(h.slice(2));
  if(h.startsWith('learn-'))return viewArticle(h.slice(6));
  ({home:viewHome,week:viewWeek,learn:viewLearn,me:viewMe}[h]||viewHome)()};
-addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+addEventListener('hashchange',()=>{VOICE.stop();scrollTo(0,0);render()});
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
