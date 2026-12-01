@@ -29,3 +29,12 @@ Live app: https://manishkat.github.io/strength-log/
 Edit `data.js` (exercises, plan, coach answers), `extra.js` (muscle anatomy, checklist, food tips) or `learn.js` (articles and references). Exercises are defined with `X(...)` (muscles, guide text, starting weight). The weekly plan is `PLAN`: each entry is `[exerciseId, sets, minReps, maxReps, heavy]`.
 
 Data is stored in your browser only. Use Backup to keep a copy.
+
+## v7: personal plans and realistic 3D figure
+- Setup quiz on first open: goals, experience, days per week, time per session and equipment (full gym, home dumbbells, or no equipment). Builds a personal weekly plan.
+- "Manish's plan" option keeps the original 4-day split exactly as it is. Switch any time in Me.
+- New realistic Forge-style animated figure for every exercise, with the target muscles glowing.
+- Detailed anatomy map with about 40 named muscles, front and back.
+- New Home: tip of the day, water and sleep tracker, streak, quick actions, coach card.
+- Brighter, more energetic theme.
+- 9 new home and bodyweight exercises.
