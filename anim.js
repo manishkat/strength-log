@@ -3,7 +3,7 @@
 const G=230,L={t:62,ua:34,fa:32,th:44,sh:42,ft:16},DEG=180/Math.PI;
 const D=a=>{const r=a*Math.PI/180;return[Math.cos(r),Math.sin(r)]};
 const mv=(p,a,l)=>{const d=D(a);return[p[0]+d[0]*l,p[1]+d[1]*l]};
-const STD={t:-90,ua:90,fa:90,th:90,sh:90,ft:0,ul:1,fl:1,shr:0,g:1};
+const STD={t:-90,ua:90,fa:90,th:90,sh:90,ft:0,ul:1,fl:1,shr:0,g:1,lg:0};
 const S={
 squat:{a:'foot',x:140,y:225,A:{t:-92,ua:140,fa:-70},B:{t:-50,th:8,sh:112,ua:182,fa:-28},pr:['bar'],l:['Sit down and back','Drive up through the floor']},
 rdl:{a:'foot',x:150,y:225,A:{},B:{t:-15,th:52,sh:97,ua:100,fa:95},pr:['bar'],l:['Push the hips back','Squeeze glutes, stand tall']},
@@ -49,6 +49,28 @@ plank:{a:'hand',x:195,y:226,A:{fa:0,ua:90,t:-14,th:166,sh:166,ft:100},B:{t:-10,t
 'pike-pushup':{a:'foot',x:98,y:225,A:{t:14,th:112,sh:112,ua:81,fa:81,ft:60},B:{t:40,ua:105,fa:13},pr:['mat'],l:['Lower the head to the floor','Press back up']},
 'mountain-climber':{a:'hand',x:200,y:224,run:1,fast:1,A:{t:-22,th:160,sh:160,th2:95,sh2:150,ft:100},B:{th:95,sh:150,th2:160,sh2:160},pr:['mat'],l:['Drive the knees fast','Drive the knees fast']},
 superman:{a:'hip',x:150,y:216,fb:-1,A:{t:180,ua:180,fa:180,th:0,sh:0,ft:90},B:{t:170,ua:168,fa:166,th:-7,sh:-7},pr:['mat'],l:['Lift arms, chest and legs','Lower slowly']},
+'cable-fly-lh':{f:1,x:150,y:142,A:{ua:55,fa:60},B:{ua:-25,fa:-35,ul:.55,fl:.6},pr:[['cable',70,226]],l:['Sweep up and together','Lower slowly']},
+'scap-pushup':{a:'hand',x:200,y:224,A:{t:-25,th:155,sh:155,ft:100},B:{t:-21,ua:84,fa:90},pr:['mat'],l:['Let the chest sink','Push the floor away']},
+'cable-er':{f:1,one:1,x:150,y:142,A:{ua:92,fa:168},B:{ua:92,fa:12},pr:[['cable',72,170]],l:['Rotate the forearm out','Return slowly']},
+'cs-row':{a:'foot',x:150,y:225,A:{t:-32,th:68,sh:100},B:{ua:205,fa:95},pr:['db'],l:['Row the elbows back','Lower to a stretch']},
+'sa-cable-row':{a:'hip',x:95,y:212,A:{t:-62,th:-8,sh:5,ua:0,fa:0},B:{t:-92,ua:175,fa:5},pr:[['cable',292,196]],l:['Elbow back past the ribs','Reach forward slowly']},
+'straight-arm':{a:'foot',x:140,y:225,A:{t:-72,th:100,sh:95,ua:-25,fa:-25},B:{ua:92,fa:92},pr:[['cable',262,12]],l:['Sweep the bar to the thighs','Let it rise slowly']},
+'ez-curl':{a:'foot',x:150,y:225,A:{ua:92},B:{fa:-65},pr:['bar'],l:['Curl up','Lower slowly']},
+'y-raise':{a:'foot',x:150,y:225,A:{t:-38,th:80,sh:100,ua:95,fa:95},B:{ua:-30,fa:-30},l:['Raise the arms into a Y','Lower slowly']},
+'reverse-curl':{a:'foot',x:150,y:225,A:{ua:92},B:{fa:-60},pr:['bar'],l:['Curl up, palms down','Lower slowly']},
+'back-ext':{a:'hip',x:150,y:150,A:{t:75,th:165,sh:165,ua:100,fa:20},B:{t:-5,ua:60,fa:-60},l:['Rise to a straight line','Lower with a flat back']},
+'leg-press':{a:'hip',x:105,y:185,A:{t:-140,th:-62,sh:75,ua:110,fa:20},B:{th:-38,sh:-38},pr:['seat'],l:['Lower to 90°','Press the platform away']},
+'leg-curl':{a:'hip',x:125,y:170,fb:-1,A:{t:180,ua:170,fa:150,th:0,sh:0,ft:90},B:{sh:-110},pr:['bench'],l:['Curl the heels up','Lower slowly']},
+bulgarian:{a:'foot',x:185,y:225,A:{th:82,sh:96,th2:120,sh2:20,ft:0},B:{th:5,sh:110,th2:95,sh2:5},pr:['db'],l:['Drop the back knee','Drive up through the front heel']},
+'seated-calf':{a:'toe',x:175,y:226,A:{t:-90,th:0,sh:90,ua:60,fa:0},B:{ft:35},pr:['seat','step'],l:['Rise up high','Lower to a deep stretch']},
+'hip-abd':{f:1,sit:1,x:150,y:150,A:{ua:80,fa:40,lg:0},B:{lg:16},pr:['seatF'],l:['Push the knees out','Return slowly']},
+'hip-add':{f:1,sit:1,x:150,y:150,A:{ua:80,fa:40,lg:16},B:{lg:0},pr:['seatF'],l:['Squeeze the knees together','Open slowly']},
+'tib-raise':{a:'foot',x:160,y:225,A:{t:-96,th:96,sh:90},B:{ft:-35},l:['Lift the toes up','Lower slowly']},
+'seated-db-press':{a:'hip',x:140,y:172,A:{t:-92,th:0,sh:90,ua:60,fa:-92},B:{ua:-82,fa:-87},pr:['seat','db'],l:['Press overhead','Lower to ear level']},
+'face-pull':{a:'foot',x:140,y:225,A:{ua:-12,fa:-12},B:{ua:-168,fa:-75},pr:[['cable',262,92]],l:['Pull to the face, elbows high','Return slowly']},
+'hanging-leg-raise':{a:'hand',x:160,y:12,A:{ua:-90,fa:-90,th:92,sh:92},B:{th:-6,sh:-6},pr:['pull'],l:['Raise straight legs','Lower with control']},
+pallof:{a:'foot',x:150,y:225,A:{ua:82,fa:-82},B:{ua:2,fa:2},pr:[['cable',40,150]],l:['Press out and hold','Bring it back']},
+
 run:{a:'hip',x:150,y:146,run:1,A:{t:-80,th:50,sh:110,th2:122,sh2:165,ua:130,fa:50,ua2:60,fa2:-30},B:{th:122,sh:165,th2:50,sh2:110,ua:60,fa:-30,ua2:130,fa2:50},l:['Running','Running']},
 walk:{a:'hip',x:150,y:140,run:1,slow:1,A:{t:-88,th:70,sh:95,th2:110,sh2:105,ua:105,fa:85,ua2:75,fa2:60},B:{th:110,sh:105,th2:70,sh2:95,ua:75,fa:60,ua2:105,fa2:85},l:['Walking','Walking']},
 rest:{f:1,x:150,y:142,A:{ua:84,fa:86},B:{ua:80,fa:82,shr:-2},l:['Breathe and recover','Breathe and recover']}
@@ -150,7 +172,7 @@ const front=(s,q,R)=>{const cx=s.x,hy=s.y,sy=hy-62+q.shr,bk=!!s.back,o=[];
  const hot=(k,d,extraAttr)=>{const lv=R.hi[k];if(lv==='p')return `<path d="${d}" fill="url(#agH)" opacity="${f1(R.pulse*100)/100}"${R.glow?' filter="url(#agG)"':''}/>`;if(lv==='s')return `<path d="${d}" fill="#ffb347" opacity=".55"/>`;return `<path d="${d}" fill="url(#agM)" stroke="#0b0c0f" stroke-opacity=".35" stroke-width=".6"${extraAttr||''}/>`};
  const TH=[['quads',.5,0,.38,8.2],['hamstrings',.5,0,.36,7.4],['adductors',.3,0,.24,4]],SH=[['calves',.32,0,.26,5.4]];
  // legs
- [1,-1].forEach(m=>{const hp=[cx+11*m,hy+2],kn=s.sit?[cx+17*m,hy+12]:[cx+13*m,hy+46],an=s.sit?[cx+17*m,hy+54]:[cx+13*m,hy+88];
+ [1,-1].forEach(m=>{const hp=[cx+11*m,hy+2],kn=s.sit?[cx+(17+q.lg)*m,hy+12]:[cx+13*m,hy+46],an=s.sit?[cx+(17+q.lg*.8)*m,hy+54]:[cx+13*m,hy+88];
   const th=TH.filter(x=>bk?x[0]!=='quads':x[0]!=='hamstrings').map(x=>x[0]==='adductors'?[x[0],x[1],m*5,x[3],x[4]]:x);
   o.push(seg(hp,kn,22,14,25,R,th),seg(kn,an,14,8,15.5,R,SH),`<ellipse cx="${f1(an[0]+m*1)}" cy="${f1(an[1]+3)}" rx="6" ry="4" fill="url(#agHd)"/>`)});
  // shorts
