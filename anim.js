@@ -51,6 +51,7 @@ plank:{a:'hand',x:195,y:226,A:{fa:0,ua:90,t:-14,th:166,sh:166,ft:100},B:{t:-10,t
 superman:{a:'hip',x:150,y:216,fb:-1,A:{t:180,ua:180,fa:180,th:0,sh:0,ft:90},B:{t:170,ua:168,fa:166,th:-7,sh:-7},pr:['mat'],l:['Lift arms, chest and legs','Lower slowly']},
 'cable-fly-lh':{f:1,x:150,y:142,A:{ua:55,fa:60},B:{ua:-25,fa:-35,ul:.55,fl:.6},pr:[['cable',70,226]],l:['Sweep up and together','Lower slowly']},
 'scap-pushup':{a:'hand',x:200,y:224,A:{t:-25,th:155,sh:155,ft:100},B:{t:-21,ua:84,fa:90},pr:['mat'],l:['Let the chest sink','Push the floor away']},
+'cable-ir':{f:1,one:1,x:150,y:142,A:{ua:92,fa:12},B:{ua:92,fa:168},pr:[['cable',228,170]],l:['Rotate the forearm in across your belly','Return slowly']},
 'cable-er':{f:1,one:1,x:150,y:142,A:{ua:92,fa:168},B:{ua:92,fa:12},pr:[['cable',72,170]],l:['Rotate the forearm out','Return slowly']},
 'cs-row':{a:'foot',x:150,y:225,A:{t:-32,th:68,sh:100},B:{ua:205,fa:95},pr:['db'],l:['Row the elbows back','Lower to a stretch']},
 'sa-cable-row':{a:'hip',x:95,y:212,A:{t:-62,th:-8,sh:5,ua:0,fa:0},B:{t:-92,ua:175,fa:5},pr:[['cable',292,196]],l:['Elbow back past the ribs','Reach forward slowly']},
